@@ -1,0 +1,12 @@
+{
+    "display_name": "消息编辑守卫 (Message Edit Guard)",
+    "loading_order": 5,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "for 酒馆编辑丢正则 bug",
+    "version": "1.2.5",
+    "homePage": "",
+    "auto_update": false
+}

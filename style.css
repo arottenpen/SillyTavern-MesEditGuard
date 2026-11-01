@@ -1,0 +1,17 @@
+/* 只在一次保存事件栈里存在的短桥接，不参与界面布局。 */
+textarea.mes_edit_guard_bridge {
+    display: none !important;
+}
+
+.mes_edit_guard_stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: calc(var(--mainFontSize) * 0.9);
+    opacity: 0.85;
+}
+
+.mes_edit_guard_stats code {
+    word-break: break-all;
+    white-space: pre-wrap;
+}
