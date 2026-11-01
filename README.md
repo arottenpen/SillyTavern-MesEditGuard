@@ -38,6 +38,12 @@ SillyTavern/public/scripts/extensions/third-party/SillyTavern-MesEditGuard/
 
 刷新酒馆页面。扩展面板里会出现「消息编辑守卫」。
 
+也可以在酒馆的扩展管理器中选择安装扩展，填写以下仓库地址：
+
+```text
+https://github.com/arottenpen/SillyTavern-MesEditGuard
+```
+
 ## 验证
 
 详细步骤见 [验证步骤.md](验证步骤.md)。核心检查是：
@@ -70,3 +76,7 @@ node test/selftest.mjs
 - `core.js`：不依赖 DOM 的污染判定。
 - `test/selftest.mjs`：纯逻辑测试。
 - `test/verify-imports.mjs`：安装到酒馆目录后核对 import 路径和导出。
+
+## 许可证
+
+本项目使用 [GPL-3.0-only](LICENSE)。如果发布本项目的修改版本，也必须在 GPL 3.0 下提供对应源码和许可证声明。

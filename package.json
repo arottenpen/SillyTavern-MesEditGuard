@@ -3,5 +3,6 @@
     "version": "1.2.5",
     "private": true,
     "type": "module",
+    "license": "GPL-3.0-only",
     "description": "Prevents SillyTavern from writing markdownOnly-regexed display text back into chat message source on edit save."
 }
