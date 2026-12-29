@@ -1,8 +1,8 @@
 {
     "name": "sillytavern-mes-edit-guard",
-    "version": "1.2.5",
+    "version": "1.3.0",
     "private": true,
     "type": "module",
     "license": "GPL-3.0-only",
-    "description": "Prevents SillyTavern from writing markdownOnly-regexed display text back into chat message source on edit save."
+    "description": "Recovers unsaved message drafts when third-party extensions remove the body editor before saving."
 }

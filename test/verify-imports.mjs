@@ -1,7 +1,7 @@
 /**
  * 把 index.js 的每个 import 名字拿去源文件里核对，确认都是真实导出。
- * 必须在装进酒馆后的目录里跑（相对路径才解析得到）：
- *   node test/verify-imports.mjs
+ * 可在独立插件仓库中指定酒馆源码目录：
+ *   node test/verify-imports.mjs ../SillyTavern-1.20.2
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
+const stRoot = process.argv[2] ? path.resolve(process.argv[2]) : null;
+const installedRoot = stRoot ? path.join(stRoot, 'public/scripts/extensions/third-party/SillyTavern-MesEditGuard') : root;
 const src = fs.readFileSync(path.join(root, 'index.js'), 'utf8');
 
 const importRe = /import\s*\{([\s\S]*?)\}\s*from\s*'([^']+)'/g;
@@ -18,7 +20,7 @@ let checked = 0;
 for (const m of src.matchAll(importRe)) {
     const names = m[1].split(',').map(s => s.trim()).filter(Boolean);
     const rel = m[2];
-    const target = path.resolve(root, rel);
+    const target = path.resolve(rel.startsWith('./') ? root : installedRoot, rel);
     if (!fs.existsSync(target)) {
         console.error(`❌ 找不到模块：${rel}`);
         bad++;
